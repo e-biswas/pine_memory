@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pine-memory"
+version = "0.1.0"
+description = "A simplified wrapper for mem0 with sync/async support and message validation"
+authors = [
+    { name = "Enam Biswas", email = "mrnorman.enam@gmail.com" }
+]
+readme = "README.md"
+requires-python = ">=3.9,<4.0"
+dependencies = [
+    # Core mem0 dependencies
+    "qdrant-client>=1.9.1",
+    "pydantic>=2.7.3",
+    "openai>=1.33.0",
+    "posthog>=3.5.0",
+    "pytz>=2024.1",
+    "sqlalchemy>=2.0.31",
+    # Vector store (Pinecone)
+    "pinecone<=7.3.0",
+    "pinecone-text>=0.10.0",
+    # LLM (Gemini)
+    "google-generativeai>=0.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.2",
+    "pytest-mock>=3.14.0",
+    "pytest-asyncio>=0.23.7",
+    "ruff>=0.6.5",
+    "isort>=5.13.2",
+]
+
+[tool.hatch.build]
+include = [
+    "pine_memory/**/*.py",
+    "pine_memory/mem0/**/*.py",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["pine_memory"]
+only-include = ["pine_memory"]
+
+[tool.hatch.build.targets.wheel.shared-data]
+"README.md" = "README.md"
+
+[project.urls]
+Homepage = "https://github.com/e-biswas/pine-memory"
+Repository = "https://github.com/e-biswas/pine-memory"
+Credits = "https://github.com/mem0ai/mem0"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"
